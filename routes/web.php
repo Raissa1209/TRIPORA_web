@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 
 <?php
 
@@ -166,3 +167,14 @@ Route::prefix('admin')->name('admin.')->group(function () {
         ->name('account.update');
 
 });
+=======
+<?php
+
+use Illuminate\Support\Facades\Route;
+
+Route::get('/', function () {
+    return view('welcome');
+});
+
+Route::view('/promo', 'promo')->name('promo');
+>>>>>>> 6d09f88c9e19e035105fba3022e69f5dbede1b23

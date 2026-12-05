@@ -12,7 +12,14 @@
 
     <title>Tripora - Home</title>
 
+<<<<<<< HEAD
     <link rel="stylesheet" href="{{ asset('css/home.css') }}">
+=======
+    <link
+        rel="stylesheet"
+        href="../css/home.css"
+    >
+>>>>>>> 6d09f88c9e19e035105fba3022e69f5dbede1b23
 
 </head>
 
@@ -37,6 +44,7 @@
     </div>
 
 
+<<<<<<< HEAD
    
 <nav class="nav-menu">
     <span class="nav-indicator"></span>
@@ -67,6 +75,38 @@
 
 </nav>
 
+=======
+    <nav class="nav-menu">
+<span class="nav-indicator"></span>
+        <a
+            href="home.html"
+            class="active"
+        >
+            Home
+        </a>
+
+        <a href="destination.html">
+            Destinations
+        </a>
+
+        <a href="experience.html">
+            Experiences
+        </a>
+
+        <a href="promo.html">
+            Promo
+        </a>
+
+        <a href="gallery.html">
+            Gallery
+        </a>
+
+        <a href="contact.html">
+            Contact
+        </a>
+
+    </nav>
+>>>>>>> 6d09f88c9e19e035105fba3022e69f5dbede1b23
 
 
     <div class="nav-right">
@@ -88,7 +128,11 @@
         </button>
 
 
+<<<<<<< HEAD
 <a href="{{ route('account') }}" class="profile">
+=======
+<a href="account.html" class="profile">
+>>>>>>> 6d09f88c9e19e035105fba3022e69f5dbede1b23
 
     <img
         src="../assets/images/profile.png"
@@ -734,6 +778,65 @@
 <script>
 document.addEventListener("DOMContentLoaded", function () {
 
+<<<<<<< HEAD
+=======
+    const navMenu = document.querySelector(".nav-menu");
+    const indicator = document.querySelector(".nav-indicator");
+    const links = document.querySelectorAll(".nav-menu a");
+
+    if (!navMenu || !indicator || links.length === 0) {
+        return;
+    }
+
+    function moveIndicator(link) {
+
+        const menuRect = navMenu.getBoundingClientRect();
+        const linkRect = link.getBoundingClientRect();
+
+        indicator.style.left =
+            `${linkRect.left - menuRect.left}px`;
+
+        indicator.style.width =
+            `${linkRect.width}px`;
+    }
+
+    // Saat cursor masuk ke menu
+    links.forEach(link => {
+
+        link.addEventListener("mouseenter", function () {
+            moveIndicator(this);
+        });
+
+    });
+
+    // Saat cursor keluar dari navbar
+    navMenu.addEventListener("mouseleave", function () {
+
+        const active =
+            document.querySelector(".nav-menu a.active");
+
+        if (active) {
+            moveIndicator(active);
+        }
+
+    });
+
+    // Posisi awal
+    const active =
+        document.querySelector(".nav-menu a.active");
+
+    if (active) {
+        moveIndicator(active);
+    }
+
+});
+
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+>>>>>>> 6d09f88c9e19e035105fba3022e69f5dbede1b23
     const params = new URLSearchParams(window.location.search);
     const category = params.get("category");
 

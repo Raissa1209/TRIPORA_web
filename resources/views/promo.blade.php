@@ -13,7 +13,11 @@
         href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
     <!-- Promo CSS -->
+<<<<<<< HEAD
     <link rel="stylesheet" href="{{ asset('css/promo.css') }}">
+=======
+    <link rel="stylesheet" href="../css/promo.css">
+>>>>>>> 6d09f88c9e19e035105fba3022e69f5dbede1b23
 </head>
 
 <body>
@@ -690,6 +694,7 @@
 
     <div class="footer-links">
 
+<<<<<<< HEAD
 <a href="{{ route('home.page') }}">Home</a>
 
 <a href="{{ route('destination') }}">Destination</a>
@@ -697,6 +702,21 @@
 <a href="{{ route('experience') }}">Experience</a>
 
 <a href="{{ route('promo') }}">Promo</a>
+=======
+        <a href="home.html">Home</a>
+
+        <a href="destination.html">
+            Destinations
+        </a>
+
+        <a href="experience.html">
+            Experiences
+        </a>
+
+        <a href="promo.html">
+            Promo
+        </a>
+>>>>>>> 6d09f88c9e19e035105fba3022e69f5dbede1b23
 
         <a href="gallery.html">
             Gallery
