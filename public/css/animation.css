@@ -1,0 +1,986 @@
+/* =========================================================
+   TRIPORA GLOBAL ANIMATION SYSTEM
+========================================================= */
+
+/* ---------------------------------------------------------
+   PAGE LOAD
+--------------------------------------------------------- */
+
+body {
+    opacity: 0;
+    animation: pageFadeIn 0.8s ease forwards;
+}
+
+@keyframes pageFadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+
+/* ---------------------------------------------------------
+   PAGE EXIT
+--------------------------------------------------------- */
+
+body.page-exit {
+    animation: pageFadeOut 0.45s ease forwards;
+}
+
+@keyframes pageFadeOut {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    to {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+}
+
+
+/* =========================================================
+   NAVBAR
+========================================================= */
+
+.navbar {
+    animation: navbarDrop 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes navbarDrop {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+}
+
+
+/* NAV MENU */
+
+.nav-menu a {
+    transition:
+        color 0.3s ease,
+        transform 0.3s ease,
+        opacity 0.3s ease;
+}
+
+.nav-menu a:hover {
+    transform: translateY(-3px);
+}
+
+
+/* NAV UNDERLINE */
+
+.nav-indicator {
+    transition:
+        left 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+        width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+
+/* SEARCH */
+
+.search-small {
+    transition:
+        width 0.35s ease,
+        box-shadow 0.35s ease,
+        transform 0.25s ease;
+}
+
+.search-small:focus-within {
+    width: 180px;
+
+    box-shadow:
+        0 0 0 4px rgba(255,255,255,0.15);
+}
+
+
+/* FAVORITE */
+
+.favorite-btn {
+    transition:
+        transform 0.25s ease,
+        background 0.25s ease,
+        color 0.25s ease;
+}
+
+.favorite-btn:active {
+    transform: scale(0.85);
+}
+
+
+/* PROFILE */
+
+.profile {
+    transition:
+        transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.35s ease;
+}
+
+.profile:hover {
+    transform: scale(1.1) rotate(2deg);
+
+    box-shadow:
+        0 0 0 5px rgba(255,255,255,0.2),
+        0 8px 25px rgba(0,0,0,0.2);
+}
+
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.experience-hero,
+.hero,
+.destination-hero,
+.promo-hero {
+    animation: heroReveal 1.2s ease forwards;
+}
+
+@keyframes heroReveal {
+    from {
+        opacity: 0;
+        transform: scale(1.03);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+
+/* HERO IMAGE */
+
+.experience-hero,
+.hero,
+.destination-hero,
+.promo-hero {
+    background-size: cover;
+
+    transition:
+        background-position 1.2s ease;
+}
+
+
+/* HERO CONTENT */
+
+.hero-content,
+.hero-text,
+.destination-hero-content,
+.promo-hero-content {
+    animation:
+        heroTextReveal
+        1s
+        0.25s
+        cubic-bezier(0.22, 1, 0.36, 1)
+        both;
+}
+
+@keyframes heroTextReveal {
+    from {
+        opacity: 0;
+        transform: translateY(45px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* HERO TITLE */
+
+.hero-content h1,
+.hero-text h1,
+.destination-hero h1,
+.promo-hero h1 {
+    animation:
+        titleReveal
+        1s
+        0.4s
+        cubic-bezier(0.22, 1, 0.36, 1)
+        both;
+}
+
+@keyframes titleReveal {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+        filter: blur(6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+
+/* =========================================================
+   PLANE
+========================================================= */
+
+.plane,
+.cta-plane {
+    animation:
+        planeFloat
+        3s
+        ease-in-out
+        infinite;
+}
+
+@keyframes planeFloat {
+    0%,
+    100% {
+        transform: translateY(0) rotate(-25deg);
+    }
+
+    50% {
+        transform: translateY(-12px) rotate(-25deg);
+    }
+}
+
+
+/* =========================================================
+   SEARCH BAR
+========================================================= */
+
+.experience-search,
+.search-bar,
+.destination-search {
+    animation:
+        searchReveal
+        0.9s
+        0.5s
+        cubic-bezier(0.22, 1, 0.36, 1)
+        both;
+}
+
+@keyframes searchReveal {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+/* =========================================================
+   SECTION
+========================================================= */
+
+section {
+    scroll-margin-top: 100px;
+}
+
+
+/* =========================================================
+   CARD
+========================================================= */
+
+.experience-card,
+.destination-card,
+.promo-card,
+.story-card,
+.category-card,
+.package-card,
+.admin-card {
+    transition:
+        transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.4s ease,
+        border-color 0.3s ease;
+}
+
+
+.experience-card:hover,
+.destination-card:hover,
+.promo-card:hover,
+.story-card:hover,
+.package-card:hover,
+.admin-card:hover {
+    transform:
+        translateY(-10px)
+        scale(1.015);
+
+    box-shadow:
+        0 18px 45px rgba(23, 63, 85, 0.16);
+}
+
+
+/* =========================================================
+   IMAGE ZOOM
+========================================================= */
+
+.experience-image img,
+.destination-card img,
+.promo-card img,
+.story-card img,
+.package-card img {
+    transition:
+        transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.5s ease;
+}
+
+
+.experience-card:hover img,
+.destination-card:hover img,
+.promo-card:hover img,
+.story-card:hover img,
+.package-card:hover img {
+    transform: scale(1.08);
+}
+
+
+/* =========================================================
+   BADGE
+========================================================= */
+
+.experience-badge,
+.promo-badge,
+.destination-badge {
+    transition:
+        transform 0.3s ease;
+}
+
+.experience-card:hover .experience-badge,
+.promo-card:hover .promo-badge,
+.destination-card:hover .destination-badge {
+    transform: translateY(-3px);
+}
+
+
+/* =========================================================
+   HEART
+========================================================= */
+
+.card-heart {
+    transition:
+        transform 0.25s ease,
+        background 0.25s ease,
+        color 0.25s ease;
+}
+
+.card-heart:hover {
+    transform: scale(1.15);
+}
+
+.card-heart:active {
+    transform: scale(0.75);
+}
+
+.card-heart.liked {
+    animation: heartPop 0.45s ease;
+}
+
+@keyframes heartPop {
+    0% {
+        transform: scale(0.7);
+    }
+
+    45% {
+        transform: scale(1.3);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+
+/* =========================================================
+   BUTTON
+========================================================= */
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+
+.view-all,
+.search-submit,
+.featured-content a,
+.cta-content a,
+.btn,
+button {
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        background 0.3s ease,
+        color 0.3s ease;
+}
+
+
+.view-all:hover,
+.search-submit:hover,
+.featured-content a:hover,
+.cta-content a:hover,
+.btn:hover,
+button:hover {
+    transform: translateY(-3px);
+}
+
+
+.view-all:active,
+.search-submit:active,
+.btn:active,
+button:active {
+    transform: scale(0.96);
+}
+
+
+/* =========================================================
+   CATEGORY
+========================================================= */
+
+.category-card {
+    animation:
+        categoryReveal
+        0.7s
+        both;
+}
+
+@keyframes categoryReveal {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================================================
+   FEATURED
+========================================================= */
+
+.featured-experience {
+    transition:
+        transform 0.5s ease,
+        box-shadow 0.5s ease;
+}
+
+.featured-experience:hover {
+    transform: scale(1.01);
+
+    box-shadow:
+        0 20px 50px rgba(0,0,0,0.15);
+}
+
+
+/* =========================================================
+   CTA
+========================================================= */
+
+.cta-section {
+    transition:
+        background-position 1s ease;
+}
+
+.cta-section:hover {
+    background-position: center 55%;
+}
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.footer {
+    transition:
+        background 0.4s ease;
+}
+
+.footer-links a {
+    transition:
+        transform 0.25s ease,
+        opacity 0.25s ease;
+}
+
+.footer-links a:hover {
+    transform: translateY(-2px);
+    opacity: 1;
+}
+
+
+/* =========================================================
+   SCROLL REVEAL
+========================================================= */
+
+.reveal {
+    opacity: 0;
+
+    transform:
+        translateY(50px);
+
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+
+.reveal.active {
+    opacity: 1;
+
+    transform:
+        translateY(0);
+}
+
+
+/* LEFT */
+
+.reveal-left {
+    opacity: 0;
+
+    transform:
+        translateX(-60px);
+
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s ease;
+}
+
+
+.reveal-left.active {
+    opacity: 1;
+
+    transform: translateX(0);
+}
+
+
+/* RIGHT */
+
+.reveal-right {
+    opacity: 0;
+
+    transform:
+        translateX(60px);
+
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s ease;
+}
+
+
+.reveal-right.active {
+    opacity: 1;
+
+    transform: translateX(0);
+}
+
+
+/* SCALE */
+
+.reveal-scale {
+    opacity: 0;
+
+    transform: scale(0.9);
+
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s ease;
+}
+
+
+.reveal-scale.active {
+    opacity: 1;
+
+    transform: scale(1);
+}
+
+
+/* =========================================================
+   STAGGER
+========================================================= */
+
+.stagger > * {
+    opacity: 0;
+
+    transform: translateY(35px);
+
+    transition:
+        opacity 0.7s ease,
+        transform 0.7s ease;
+}
+
+
+.stagger.active > *:nth-child(1) {
+    transition-delay: 0.05s;
+}
+
+.stagger.active > *:nth-child(2) {
+    transition-delay: 0.12s;
+}
+
+.stagger.active > *:nth-child(3) {
+    transition-delay: 0.19s;
+}
+
+.stagger.active > *:nth-child(4) {
+    transition-delay: 0.26s;
+}
+
+.stagger.active > *:nth-child(5) {
+    transition-delay: 0.33s;
+}
+
+.stagger.active > *:nth-child(6) {
+    transition-delay: 0.40s;
+}
+
+
+.stagger.active > * {
+    opacity: 1;
+
+    transform: translateY(0);
+}
+
+
+/* =========================================================
+   LOGIN / SIGN UP
+========================================================= */
+
+.login-container,
+.signup-container,
+.auth-container {
+    animation:
+        authReveal
+        0.8s
+        cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes authReveal {
+    from {
+        opacity: 0;
+        transform:
+            translateY(35px)
+            scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform:
+            translateY(0)
+            scale(1);
+    }
+}
+
+
+/* INPUT */
+
+input,
+select,
+textarea {
+    transition:
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        transform 0.25s ease;
+}
+
+
+input:focus,
+select:focus,
+textarea:focus {
+    transform: translateY(-1px);
+
+    box-shadow:
+        0 0 0 4px rgba(43, 137, 174, 0.12);
+}
+
+
+/* =========================================================
+   LOGIN ROLE CARD
+========================================================= */
+
+.role-card {
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease,
+        border-color 0.35s ease;
+}
+
+.role-card:hover {
+    transform:
+        translateY(-8px)
+        scale(1.02);
+
+    box-shadow:
+        0 20px 45px rgba(23,63,85,0.15);
+}
+
+
+/* =========================================================
+   DASHBOARD
+========================================================= */
+
+.dashboard-card {
+    animation:
+        dashboardReveal
+        0.7s
+        both;
+}
+
+@keyframes dashboardReveal {
+    from {
+        opacity: 0;
+        transform:
+            translateY(25px)
+            scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform:
+            translateY(0)
+            scale(1);
+    }
+}
+
+
+/* =========================================================
+   ADMIN TABLE
+========================================================= */
+
+.admin-table tbody tr {
+    transition:
+        background 0.25s ease,
+        transform 0.25s ease;
+}
+
+.admin-table tbody tr:hover {
+    background: #f3f9fc;
+
+    transform:
+        translateX(4px);
+}
+
+
+/* =========================================================
+   MODAL
+========================================================= */
+
+.modal {
+    animation:
+        modalFade 0.3s ease;
+}
+
+.modal-content {
+    animation:
+        modalPop 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes modalFade {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes modalPop {
+    from {
+        opacity: 0;
+        transform:
+            translateY(25px)
+            scale(0.94);
+    }
+
+    to {
+        opacity: 1;
+        transform:
+            translateY(0)
+            scale(1);
+    }
+}
+
+
+/* =========================================================
+   LOADING
+========================================================= */
+
+.loading {
+    animation:
+        loadingPulse 1.2s ease-in-out infinite;
+}
+
+@keyframes loadingPulse {
+    0%,
+    100% {
+        opacity: 0.45;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+
+/* =========================================================
+   SPLASH SCREEN
+========================================================= */
+
+.splash-screen {
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 9999;
+
+    background: #173f55;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    transition:
+        opacity 0.8s ease,
+        visibility 0.8s ease;
+}
+
+
+.splash-screen.hide {
+    opacity: 0;
+
+    visibility: hidden;
+
+    pointer-events: none;
+}
+
+
+.splash-logo {
+    width: 150px;
+
+    animation:
+        splashLogo 1.4s
+        cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+
+@keyframes splashLogo {
+    0% {
+        opacity: 0;
+
+        transform:
+            scale(0.6)
+            translateY(20px);
+    }
+
+    60% {
+        opacity: 1;
+
+        transform:
+            scale(1.08)
+            translateY(0);
+    }
+
+    100% {
+        transform:
+            scale(1);
+    }
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+
+        animation-iteration-count: 1 !important;
+
+        scroll-behavior: auto !important;
+
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* =========================================================
+   RIPPLE EFFECT
+========================================================= */
+
+.btn,
+.search-submit,
+.view-all,
+button {
+    position: relative;
+    overflow: hidden;
+}
+
+
+.ripple {
+    position: absolute;
+
+    border-radius: 50%;
+
+    background: rgba(255,255,255,0.35);
+
+    transform: scale(0);
+
+    animation: rippleEffect 0.6s linear;
+
+    pointer-events: none;
+}
+
+
+@keyframes rippleEffect {
+
+    to {
+        transform: scale(3);
+        opacity: 0;
+    }
+
+}
+
+
+/* =========================================================
+   NAVBAR SCROLL
+========================================================= */
+
+.navbar {
+    transition:
+        top 0.35s ease,
+        width 0.35s ease,
+        background 0.35s ease,
+        box-shadow 0.35s ease;
+}
+
+
+.navbar.navbar-scrolled {
+
+    top: 12px;
+
+    background:
+        rgba(18, 69, 94, 0.90);
+
+    box-shadow:
+        0 10px 35px rgba(0,0,0,0.15);
+
+}

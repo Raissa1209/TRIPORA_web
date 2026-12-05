@@ -1,0 +1,96 @@
+/* ==================================================
+   RESET
+================================================== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #ffffff;
+    color: #123d54;
+}
+
+button,
+input {
+    font-family: inherit;
+}
+
+
+/* ==================================================
+   HEADER
+================================================== */
+
+.account-header {
+    position: relative;
+
+    height: 345px;
+
+    background-image:
+        url("../assets/images/home/destination/panama\ footer.jpg");
+
+    background-size: cover;
+    background-position: center;
+
+    color: white;
+}
+
+
+/* ==================================================
+   NAVBAR
+================================================== */
+
+.navbar {
+    position: absolute;
+
+    top: 20px;
+    left: 4%;
+    right: 4%;
+
+    height: 64px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 0 25px;
+
+    border-radius: 40px;
+
+    background: rgba(0, 92, 125, 0.90);
+
+    z-index: 100;
+}
+
+
+/* LOGO */
+
+.logo {
+    width: 75px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+}
+
+.logo img {
+    width: 62px;
+    height: auto;
+    display: block;
+}
+
+
+/* ==================================================
+   NAV MENU
+================================================== */
+
+.nav-menu {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+}
