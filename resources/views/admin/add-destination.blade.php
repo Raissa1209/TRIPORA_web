@@ -584,7 +584,9 @@
                 <i class="fa-solid fa-arrow-left"></i>
             </a>
 
-            <h2>Add Destination</h2>
+            <h2>
+    {{ isset($destination) ? 'Edit Destination' : 'Add Destination' }}
+</h2>
         </div>
 
         <p class="page-subtitle">
@@ -594,18 +596,32 @@
         <section class="form-card">
 
             <!-- FORM -->
-            <form
-                id="destinationForm"
-                action="{{ route('admin.destinations.store') }}"
-                method="POST"
-                enctype="multipart/form-data"
-            >
-                @csrf
+            
+<form
+    id="destinationForm"
+    action="{{ isset($destination)
+        ? route('admin.destinations.update', $destination->id)
+        : route('admin.destinations.store') }}"
+    method="POST"
+    enctype="multipart/form-data"
+>
+    @csrf
+
+    @if(isset($destination))
+        @method('PUT')
+    @endif
+
 
                 <!-- COVER IMAGE -->
                 <label class="cover-upload" for="coverInput">
 
-                    <img id="coverPreview" src="" alt="Destination Cover">
+                    <img
+    id="coverPreview"
+    src="{{ isset($destination) && $destination->cover_image
+        ? asset('storage/' . $destination->cover_image)
+        : '' }}"
+    alt="Destination Cover"
+>
 
                     <div class="cover-overlay" id="coverOverlay"></div>
 
@@ -650,8 +666,7 @@
                             id="destinationName"
                             name="destination_name"
                             placeholder="e.g. Tokyo"
-                            value="{{ old('destination_name') }}"
-                            required
+                            value="{{ old('destination_name', $destination->destination_name ?? '') }}"
                         >
 
                     </div>
@@ -698,36 +713,37 @@
 
                 </div>
 
-                <!-- STATUS -->
-                <div class="status-section">
+                
+<!-- STATUS -->
+<div class="status-section">
 
-                    <label>Status</label>
+    <label>Status</label>
 
-                    <div class="status-control">
+    <div class="status-control">
 
-                        <label class="switch">
-                            <input
-                                type="checkbox"
-                                id="statusToggle"
-                                checked
-                            >
-                            <span class="slider"></span>
-                        </label>
+        <label class="switch">
+            <input
+                type="checkbox"
+                id="statusToggle"
+            >
+            <span class="slider"></span>
+        </label>
 
-                        <input
-                            type="hidden"
-                            name="status"
-                            id="statusInput"
-                            value="active"
-                        >
+        <input
+            type="hidden"
+            name="status"
+            id="statusInput"
+            value="draft"
+        >
 
-                        <span class="status-text" id="statusText">
-                            Active
-                        </span>
+        <span class="status-text" id="statusText">
+            Draft
+        </span>
 
-                    </div>
+    </div>
 
-                </div>
+</div>
+
 
                 <!-- ACTION BUTTONS -->
                 <div class="form-actions">
@@ -740,8 +756,8 @@
                     </a>
 
                     <button type="submit" class="btn btn-save">
-                        Save Destination
-                    </button>
+    {{ isset($destination) ? 'Save Changes' : 'Save Destination' }}
+</button>
 
                 </div>
 
@@ -784,18 +800,27 @@
 
         });
 
-        // STATUS TOGGLE
-        const statusToggle = document.getElementById('statusToggle');
-        const statusText = document.getElementById('statusText');
-        const statusInput = document.getElementById('statusInput');
+        
+const statusToggle = document.getElementById('statusToggle');
+const statusText = document.getElementById('statusText');
+const statusInput = document.getElementById('statusInput');
 
-        statusToggle.addEventListener('change', function () {
+statusToggle.addEventListener('change', function () {
 
-            statusText.textContent = this.checked ? 'Active' : 'Inactive';
+    if (this.checked) {
+        statusText.textContent = 'Published';
+        statusInput.value = 'published';
+    } else {
+        statusText.textContent = 'Draft';
+        statusInput.value = 'draft';
+    }
 
-            statusInput.value = this.checked ? 'active' : 'inactive';
+});
 
-        });
+
+statusToggle.addEventListener('change', updateDestinationStatus);
+
+updateDestinationStatus();
 
     </script>
 

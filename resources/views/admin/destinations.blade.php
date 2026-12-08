@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -6,12 +7,10 @@
 
     <title>Destinations | Tripora Admin</title>
 
-    <!-- GOOGLE FONT -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 
-    <!-- FONT AWESOME -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
     <style>
@@ -32,9 +31,7 @@
             padding: 0;
         }
 
-        html {
-            scroll-behavior: smooth;
-        }
+        html { scroll-behavior: smooth; }
 
         body {
             font-family: "DM Sans", sans-serif;
@@ -76,9 +73,7 @@
             transition: transform .3s ease;
         }
 
-        .logo:hover {
-            transform: translateY(-2px);
-        }
+        .logo:hover { transform: translateY(-2px); }
 
         .logo img {
             width: 70px;
@@ -159,9 +154,7 @@
             transition: transform .25s ease;
         }
 
-        .back-button:hover {
-            transform: translateX(-5px);
-        }
+        .back-button:hover { transform: translateX(-5px); }
 
         .page-heading h2 {
             font-family: "Playfair Display", serif;
@@ -201,9 +194,7 @@
             color: var(--text);
         }
 
-        .search-box input::placeholder {
-            color: #aebdca;
-        }
+        .search-box input::placeholder { color: #aebdca; }
 
         /* FILTERS */
 
@@ -265,13 +256,9 @@
             transition: background .25s ease;
         }
 
-        .destination-item:last-of-type {
-            border-bottom: none;
-        }
+        .destination-item:last-of-type { border-bottom: none; }
 
-        .destination-item:hover {
-            background: #fbfdff;
-        }
+        .destination-item:hover { background: #fbfdff; }
 
         /* DESTINATION IMAGE */
 
@@ -330,6 +317,54 @@
             font-weight: 700;
         }
 
+        /* DESTINATION ACTION BUTTONS */
+
+        .destination-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        .destination-actions form { margin: 0; }
+
+        .btn-edit,
+        .btn-delete {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            padding: 9px 18px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: 0.2s ease;
+            font-family: inherit;
+        }
+
+        .btn-edit {
+            background: #dbeafe;
+            color: #2563eb;
+        }
+
+        .btn-edit:hover {
+            background: #2563eb;
+            color: white;
+        }
+
+        .btn-delete {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        .btn-delete:hover {
+            background: #dc2626;
+            color: white;
+        }
+
         /* EMPTY SEARCH */
 
         .empty-result {
@@ -374,7 +409,78 @@
             box-shadow: 0 7px 18px rgba(33,75,105,.2);
         }
 
-        /* BOTTOM NAVIGATION - EXACTLY 6 MENUS */
+        /* DELETE CONFIRMATION MODAL */
+
+        .confirm-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,.45);
+            z-index: 30000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .confirm-overlay.show { display: flex; }
+
+        .confirm-box {
+            width: 90%;
+            max-width: 420px;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,.2);
+            animation: fadeUp .25s ease both;
+        }
+
+        .confirm-box h3 {
+            margin-bottom: 12px;
+            color: #214b69;
+            font-family: "Playfair Display", serif;
+            font-size: 23px;
+        }
+
+        .confirm-box p {
+            color: #71808b;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .confirm-actions {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .confirm-actions button {
+            border: none;
+            padding: 11px 22px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: 600;
+            font-size: 14px;
+            transition: .2s ease;
+        }
+
+        #cancelDelete {
+            background: #e8eef2;
+            color: #214b69;
+        }
+
+        #cancelDelete:hover { background: #d5e0e8; }
+
+        #confirmDelete {
+            background: #d93636;
+            color: white;
+        }
+
+        #confirmDelete:hover { background: #b91c1c; }
+
+        /* BOTTOM NAVIGATION */
 
         .bottom-nav {
             position: fixed;
@@ -408,10 +514,7 @@
             transition: transform .25s ease, opacity .25s ease;
         }
 
-        .bottom-nav a i {
-            display: block;
-            line-height: 1;
-        }
+        .bottom-nav a i { display: block; line-height: 1; }
 
         .bottom-nav a:hover {
             transform: translateY(-4px);
@@ -433,48 +536,25 @@
         /* ANIMATIONS */
 
         @keyframes fadeDown {
-            from {
-                opacity: 0;
-                transform: translateY(-22px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            from { opacity: 0; transform: translateY(-22px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         @keyframes fadeUp {
-            from {
-                opacity: 0;
-                transform: translateY(24px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            from { opacity: 0; transform: translateY(24px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         @keyframes navUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         /* TABLET */
 
         @media (max-width: 1000px) {
-            .topbar {
-                padding: 10px 30px;
-            }
-
-            .content {
-                width: 93%;
-            }
+            .topbar { padding: 10px 30px; }
+            .content { width: 93%; }
 
             .destination-item {
                 grid-template-columns: 230px minmax(0, 1fr) 100px;
@@ -486,9 +566,7 @@
                 height: 135px;
             }
 
-            .bottom-nav {
-                padding: 0 50px;
-            }
+            .bottom-nav { padding: 0 50px; }
         }
 
         /* SMALL SCREEN */
@@ -500,9 +578,7 @@
                 padding: 8px 20px;
             }
 
-            .topbar h1 {
-                display: none;
-            }
+            .topbar h1 { display: none; }
 
             .logo img {
                 width: 58px;
@@ -529,9 +605,7 @@
                 height: 210px;
             }
 
-            .status {
-                width: fit-content;
-            }
+            .status { width: fit-content; }
 
             .bottom-nav {
                 height: 68px;
@@ -539,19 +613,13 @@
                 padding: 0 8px;
             }
 
-            .bottom-nav a {
-                font-size: 21px;
-            }
+            .bottom-nav a { font-size: 21px; }
 
-            .bottom-nav a.active::after {
-                width: 25px;
-            }
+            .bottom-nav a.active::after { width: 25px; }
         }
 
         @media (max-width: 500px) {
-            .page-heading h2 {
-                font-size: 28px;
-            }
+            .page-heading h2 { font-size: 28px; }
 
             .filters {
                 flex-wrap: nowrap;
@@ -559,29 +627,19 @@
                 padding-bottom: 8px;
             }
 
-            .filter-btn {
-                white-space: nowrap;
-            }
+            .filter-btn { white-space: nowrap; }
 
-            .destination-list {
-                padding: 12px;
-            }
+            .destination-list { padding: 12px; }
 
-            .destination-info h3 {
-                font-size: 26px;
-            }
+            .destination-info h3 { font-size: 26px; }
 
             .bottom-nav {
                 padding: 0 3px;
                 grid-template-columns: repeat(6, minmax(0, 1fr));
             }
 
-            .bottom-nav a {
-                font-size: 19px;
-            }
+            .bottom-nav a { font-size: 19px; }
         }
-
-        /* REDUCED MOTION */
 
         @media (prefers-reduced-motion: reduce) {
             *,
@@ -630,7 +688,6 @@
     <section class="content">
 
         <div class="page-heading">
-
             <a href="{{ route('admin.dashboard') }}"
                class="back-button"
                aria-label="Back to dashboard">
@@ -638,14 +695,12 @@
             </a>
 
             <h2>Destinations</h2>
-
         </div>
 
 
         <!-- SEARCH -->
 
         <div class="search-box">
-
             <i class="fa-solid fa-magnifying-glass"></i>
 
             <input
@@ -654,7 +709,6 @@
                 placeholder="Search destination..."
                 autocomplete="off"
             >
-
         </div>
 
 
@@ -693,12 +747,11 @@
 
         <div class="destination-list" id="destinationList">
 
-
             <!-- MOUNT FUJI -->
 
             <article class="destination-item"
-                     data-name="mount fuji japan"
-                     data-region="asia">
+                data-name="mount fuji japan"
+                data-region="asia">
 
                 <div class="destination-image">
                     <img
@@ -714,15 +767,14 @@
                 </div>
 
                 <div class="status">Active</div>
-
             </article>
 
 
             <!-- PARIS -->
 
             <article class="destination-item"
-                     data-name="paris france"
-                     data-region="europe">
+                data-name="paris france"
+                data-region="europe">
 
                 <div class="destination-image">
                     <img
@@ -738,15 +790,14 @@
                 </div>
 
                 <div class="status">Active</div>
-
             </article>
 
 
             <!-- BALI -->
 
             <article class="destination-item"
-                     data-name="bali indonesia"
-                     data-region="asia">
+                data-name="bali indonesia"
+                data-region="asia">
 
                 <div class="destination-image">
                     <img
@@ -762,15 +813,14 @@
                 </div>
 
                 <div class="status">Active</div>
-
             </article>
 
 
             <!-- SANTORINI -->
 
             <article class="destination-item"
-                     data-name="santorini greece"
-                     data-region="europe">
+                data-name="santorini greece"
+                data-region="europe">
 
                 <div class="destination-image">
                     <img
@@ -786,15 +836,14 @@
                 </div>
 
                 <div class="status">Active</div>
-
             </article>
 
 
             <!-- RIO DE JANEIRO -->
 
             <article class="destination-item"
-                     data-name="rio de janeiro brazil"
-                     data-region="america">
+                data-name="rio de janeiro brazil"
+                data-region="america">
 
                 <div class="destination-image">
                     <img
@@ -810,8 +859,62 @@
                 </div>
 
                 <div class="status">Active</div>
-
             </article>
+
+
+            <!-- DESTINATIONS FROM DATABASE -->
+
+            @foreach($destinations as $destination)
+
+                <article class="destination-item"
+                    data-name="{{ strtolower($destination->destination_name . ' ' . $destination->country) }}"
+                    data-region="">
+
+                    <div class="destination-image">
+                        <img
+                            src="{{ asset('storage/' . $destination->cover_image) }}"
+                            alt="{{ $destination->destination_name }}"
+                        >
+                    </div>
+
+                    <div class="destination-info">
+                        <h3>{{ $destination->destination_name }}</h3>
+                        <div class="country">{{ $destination->country }}</div>
+                        <div class="views">0 views</div>
+                    </div>
+
+                    <div class="status">
+                        {{ ucfirst($destination->status) }}
+                    </div>
+
+                    <div class="destination-actions">
+
+                        <a href="{{ route('admin.destinations.edit', $destination->id) }}"
+                           class="btn-edit">
+                            <i class="fa-solid fa-pen"></i>
+                            Edit
+                        </a>
+
+                        <form
+                            action="{{ route('admin.destinations.delete', $destination->id) }}"
+                            method="POST"
+                            class="delete-form"
+                            data-name="{{ $destination->destination_name }}"
+                        >
+                            @csrf
+                            @method('DELETE')
+
+                            <button type="submit" class="btn-delete">
+                                <i class="fa-solid fa-trash"></i>
+                                Delete
+                            </button>
+                        </form>
+
+                    </div>
+
+                </article>
+
+            @endforeach
 
 
             <!-- EMPTY RESULT -->
@@ -839,68 +942,74 @@
 </main>
 
 
+<!-- DELETE CONFIRMATION MODAL -->
+
+<div class="confirm-overlay" id="deleteModal">
+
+    <div class="confirm-box">
+
+        <h3>Delete Destination?</h3>
+
+        <p id="deleteMessage">
+            Are you sure you want to delete this destination?
+        </p>
+
+        <div class="confirm-actions">
+
+            <button type="button" id="cancelDelete">
+                Cancel
+            </button>
+
+            <button type="button" id="confirmDelete">
+                Delete
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
 <!-- BOTTOM NAVIGATION: EXACTLY 6 MENUS -->
 
 <nav class="bottom-nav">
 
-    <!-- 1. DASHBOARD -->
     <a href="{{ route('admin.dashboard') }}"
        title="Dashboard"
        aria-label="Dashboard">
-
         <i class="fa-solid fa-house"></i>
-
     </a>
 
-
-    <!-- 2. DESTINATIONS -->
     <a href="{{ route('admin.destinations') }}"
        class="active"
        title="Destinations"
        aria-label="Destinations">
-
         <i class="fa-solid fa-map"></i>
-
     </a>
 
-
-    <!-- 3. GALLERY -->
     <a href="{{ route('admin.gallery') }}"
        title="Gallery"
        aria-label="Gallery">
-
         <i class="fa-solid fa-book-open"></i>
-
     </a>
 
-
-    <!-- 4. USERS -->
     <a href="{{ route('admin.users') }}"
        title="Users"
        aria-label="Users">
-
         <i class="fa-solid fa-user-group"></i>
-
     </a>
 
-
-    <!-- 5. PROMOTIONS -->
     <a href="{{ route('admin.promotions') }}"
        title="Promotions"
        aria-label="Promotions">
-
         <i class="fa-solid fa-tag"></i>
-
     </a>
 
-
-    <!-- 6. SETTINGS -->
     <a href="{{ route('admin.settings') }}"
        title="Settings"
        aria-label="Settings">
-
         <i class="fa-solid fa-gear"></i>
-
     </a>
 
 </nav>
@@ -913,15 +1022,11 @@
     // SEARCH DESTINATION
 
     const searchInput = document.getElementById("destinationSearch");
-
     const destinationItems = document.querySelectorAll(".destination-item");
-
     const filterButtons = document.querySelectorAll(".filter-btn");
-
     const emptyResult = document.getElementById("emptyResult");
 
     let selectedRegion = "all";
-
 
     function filterDestinations() {
 
@@ -932,7 +1037,6 @@
         destinationItems.forEach(function(item) {
 
             const name = item.dataset.name.toLowerCase();
-
             const region = item.dataset.region;
 
             const matchesSearch = name.includes(keyword);
@@ -942,15 +1046,10 @@
                 region === selectedRegion;
 
             if (matchesSearch && matchesRegion) {
-
                 item.style.display = "grid";
-
                 visibleCount++;
-
             } else {
-
                 item.style.display = "none";
-
             }
 
         });
@@ -959,7 +1058,6 @@
             visibleCount === 0 ? "block" : "none";
 
     }
-
 
     searchInput.addEventListener("input", filterDestinations);
 
@@ -981,6 +1079,74 @@
             filterDestinations();
 
         });
+
+    });
+
+
+    // DELETE CONFIRMATION MODAL
+
+    let selectedDeleteForm = null;
+
+    const deleteModal = document.getElementById("deleteModal");
+    const deleteMessage = document.getElementById("deleteMessage");
+    const cancelDelete = document.getElementById("cancelDelete");
+    const confirmDelete = document.getElementById("confirmDelete");
+
+    // Ketika tombol Delete diklik
+    document.querySelectorAll(".delete-form").forEach(function(form) {
+
+        form.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            selectedDeleteForm = this;
+
+            const destinationName = this.dataset.name;
+
+            deleteMessage.textContent =
+                'Are you sure you want to delete "' +
+                destinationName +
+                '"?';
+
+            deleteModal.classList.add("show");
+
+        });
+
+    });
+
+
+    // Tombol Cancel
+    cancelDelete.addEventListener("click", function() {
+
+        deleteModal.classList.remove("show");
+
+        selectedDeleteForm = null;
+
+    });
+
+
+    // Tombol Delete pada modal
+    confirmDelete.addEventListener("click", function() {
+
+        if (selectedDeleteForm) {
+
+            selectedDeleteForm.submit();
+
+        }
+
+    });
+
+
+    // Klik bagian luar modal untuk menutup
+    deleteModal.addEventListener("click", function(event) {
+
+        if (event.target === deleteModal) {
+
+            deleteModal.classList.remove("show");
+
+            selectedDeleteForm = null;
+
+        }
 
     });
 

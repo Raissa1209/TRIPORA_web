@@ -1,10 +1,9 @@
-<<<<<<< HEAD
-
 <?php
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\PromotionController;
 
 // =====================================================
 // HALAMAN UTAMA TRIPORA
@@ -43,7 +42,6 @@ foreach ($pages as $page) {
 
 // =====================================================
 // TRAVEL HISTORY
-// File: resources/views/travel-history.blade.php
 // =====================================================
 
 Route::view('/history', 'travel-history')->name('history');
@@ -52,7 +50,6 @@ Route::redirect('/history.html', '/history');
 
 // =====================================================
 // HELP CENTER
-// File: resources/views/help.blade.php
 // =====================================================
 
 Route::view('/help', 'help-center')->name('help');
@@ -62,8 +59,6 @@ Route::redirect('/help-center.html', '/help');
 
 // =====================================================
 // SETTINGS PENGGUNA
-// File: resources/views/user-settings.blade.php
-// URL: /account/settings
 // =====================================================
 
 Route::view('/account/settings', 'user-settings')->name('user.settings');
@@ -128,6 +123,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         ->name('dashboard');
 
 
+    
     // DESTINATIONS
     Route::get('/destinations', [AdminController::class, 'destinations'])
         ->name('destinations');
@@ -137,6 +133,18 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
     Route::post('/destinations', [AdminController::class, 'storeDestination'])
         ->name('destinations.store');
+
+    // EDIT DESTINATION
+    Route::get('/destinations/{id}/edit', [AdminController::class, 'editDestination'])
+        ->name('destinations.edit');
+
+    // UPDATE DESTINATION
+    Route::put('/destinations/{id}', [AdminController::class, 'updateDestination'])
+        ->name('destinations.update');
+
+    // DELETE DESTINATION
+    Route::delete('/destinations/{id}', [AdminController::class, 'deleteDestination'])
+        ->name('destinations.delete');
 
 
     // GALLERY
@@ -153,10 +161,36 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::view('/settings', 'admin.settings')
         ->name('settings');
 
-
+    // ==========================================
     // PROMOTIONS
-    Route::view('/promotions', 'admin.promo')
+    // ==========================================
+
+    Route::get('/promotions', [PromotionController::class, 'promotions'])
         ->name('promotions');
+
+    // ADD PROMOTION
+    Route::get('/promotions/create', [PromotionController::class, 'createPromotion'])
+        ->name('promotions.create');
+
+    Route::post('/promotions', [PromotionController::class, 'storePromotion'])
+        ->name('promotions.store');
+
+    // EDIT PROMOTION
+    Route::get('/promotions/{id}/edit', [PromotionController::class, 'editPromotion'])
+        ->name('promotions.edit');
+
+    // UPDATE PROMOTION
+    Route::put('/promotions/{id}', [PromotionController::class, 'updatePromotion'])
+        ->name('promotions.update');
+
+    // DELETE PROMOTION
+    Route::delete('/promotions/{id}', [PromotionController::class, 'deletePromotion'])
+        ->name('promotions.delete');
+
+    // TOGGLE STATUS PROMOTION
+    Route::patch('/promotions/{id}/toggle', [PromotionController::class, 'togglePromotion'])
+        ->name('promotions.toggle');
+
 
 
     // ACCOUNT ADMIN
@@ -167,14 +201,3 @@ Route::prefix('admin')->name('admin.')->group(function () {
         ->name('account.update');
 
 });
-=======
-<?php
-
-use Illuminate\Support\Facades\Route;
-
-Route::get('/', function () {
-    return view('welcome');
-});
-
-Route::view('/promo', 'promo')->name('promo');
->>>>>>> 6d09f88c9e19e035105fba3022e69f5dbede1b23

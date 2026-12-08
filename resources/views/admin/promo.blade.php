@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -66,12 +67,22 @@
             border-radius: 50%;
             overflow: hidden;
             border: 2px solid white;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            text-decoration: none;
+            transition: .3s ease;
         }
 
         .header-profile img {
             width: 100%;
             height: 100%;
             object-fit: cover;
+        }
+
+        .header-profile:hover {
+            transform: scale(1.08);
         }
 
         /* MAIN */
@@ -126,6 +137,8 @@
             font-weight: 600;
             cursor: pointer;
             transition: .3s;
+            text-decoration: none;
+            display: inline-block;
         }
 
         .add-promo-btn:hover {
@@ -275,6 +288,7 @@
             justify-content: flex-end;
             align-items: center;
             margin-top: 13px;
+            cursor: pointer;
         }
 
         .promo-toggle input {
@@ -334,6 +348,46 @@
             color: #8a9298;
         }
 
+        /* EDIT AND DELETE */
+
+        .promo-actions {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .edit-promo,
+        .delete-promo {
+            border: none;
+            padding: 8px 13px;
+            border-radius: 7px;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .edit-promo {
+            background: #dceaf2;
+            color: #214b69;
+        }
+
+        .delete-promo {
+            background: #ffe3e0;
+            color: #c0392b;
+        }
+
+        .edit-promo:hover,
+        .delete-promo:hover {
+            opacity: .8;
+        }
+
         /* EMPTY SEARCH */
 
         .empty-message {
@@ -344,33 +398,36 @@
             color: #8295a3;
         }
 
-        /* BOTTOM NAVIGATION - 7 MENUS */
+        /* BOTTOM NAVIGATION */
 
         .bottom-nav {
             position: fixed;
             bottom: 0;
             left: 0;
             width: 100%;
-            height: 82px;
-            background: var(--navy);
-            display: grid;
-            grid-template-columns: repeat(7, 1fr);
+            height: 85px;
+            background: #214b69;
+            display: flex;
             align-items: center;
-            padding: 0 5%;
+            justify-content: center;
+            gap: clamp(35px, 6vw, 110px);
+            padding: 0 20px;
             z-index: 1000;
             box-shadow: 0 -4px 15px rgba(0,0,0,.1);
         }
 
         .bottom-nav a {
-            position: relative;
-            height: 100%;
+            flex: 0 0 55px;
+            width: 55px;
+            height: 55px;
             display: flex;
-            justify-content: center;
             align-items: center;
+            justify-content: center;
             color: white;
+            font-size: 29px;
             text-decoration: none;
-            font-size: 25px;
             transition: all .25s ease;
+            position: relative;
         }
 
         .bottom-nav a:hover {
@@ -381,7 +438,7 @@
         .bottom-nav a.active::after {
             content: "";
             position: absolute;
-            bottom: 10px;
+            bottom: -3px;
             left: 50%;
             transform: translateX(-50%);
             width: 34px;
@@ -411,6 +468,92 @@
         .toast.show {
             opacity: 1;
             transform: translateY(0);
+        }
+
+        /* DELETE CONFIRMATION MODAL */
+
+        .confirm-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, .45);
+            z-index: 3000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .confirm-overlay.show {
+            display: flex;
+        }
+
+        .confirm-box {
+            width: 90%;
+            max-width: 420px;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,.2);
+            animation: fadeIn .25s ease;
+        }
+
+        .confirm-icon {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background: #ffe3e0;
+            color: #d93636;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 23px;
+            margin: 0 auto 15px;
+        }
+
+        .confirm-box h3 {
+            margin-bottom: 12px;
+            color: #214b69;
+            font-family: 'Playfair Display', serif;
+            font-size: 23px;
+        }
+
+        .confirm-box p {
+            color: #71808b;
+            font-size: 14px;
+        }
+
+        .confirm-actions {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .confirm-actions button {
+            border: none;
+            padding: 11px 22px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: 600;
+            transition: .2s;
+        }
+
+        #cancelDelete {
+            background: #e8eef2;
+            color: #214b69;
+        }
+
+        #confirmDelete {
+            background: #d93636;
+            color: white;
+        }
+
+        #cancelDelete:hover,
+        #confirmDelete:hover {
+            opacity: .85;
+            transform: translateY(-2px);
         }
 
         /* ANIMATION */
@@ -517,15 +660,18 @@
 
             .bottom-nav {
                 height: 65px;
+                gap: 0;
+                justify-content: space-evenly;
                 padding: 0 5px;
             }
 
             .bottom-nav a {
-                font-size: 19px;
+                flex: 0 1 55px;
+                font-size: 24px;
             }
 
             .bottom-nav a.active::after {
-                bottom: 5px;
+                bottom: -3px;
                 width: 25px;
             }
 
@@ -534,74 +680,11 @@
                 right: 15px;
                 text-align: center;
             }
+
+            .confirm-box {
+                padding: 25px 20px;
+            }
         }
-
-/* FIX BOTTOM NAV PROMO - CENTER */
-
-.bottom-nav {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    height: 85px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center !important;
-
-    gap: clamp(35px, 6vw, 110px);
-    padding: 0 20px !important;
-
-    background: #214b69;
-    z-index: 1000;
-}
-
-.bottom-nav a {
-    flex: 0 0 55px;
-    width: 55px;
-    height: 55px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    color: white;
-    font-size: 29px;
-    text-decoration: none;
-}
-
-/* ACTIVE UNDERLINE */
-.bottom-nav a.active::after {
-    bottom: -3px;
-}
-
-/* RESPONSIVE */
-@media (max-width: 600px) {
-    .bottom-nav {
-        height: 65px;
-        gap: 0;
-        justify-content: space-evenly !important;
-    }
-
-    .bottom-nav a {
-        flex: 0 1 55px;
-        font-size: 24px;
-    }
-}
-.header-profile,
-.profile-link {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    text-decoration: none;
-    transition: .3s ease;
-}
-
-.header-profile:hover,
-.profile-link:hover {
-    transform: scale(1.08);
-}
     </style>
 </head>
 
@@ -616,9 +699,9 @@
 
         <h1>Promo</h1>
 
-<a href="{{ route('admin.account') }}" class="header-profile">
-    <img src="{{ asset('assets/images/profile-admin.png') }}" alt="Profile">
-</a>
+        <a href="{{ route('admin.account') }}" class="header-profile">
+            <img src="{{ asset('assets/images/profile-admin.png') }}" alt="Profile">
+        </a>
 
     </header>
 
@@ -636,10 +719,10 @@
                 <h2>Promotions</h2>
             </div>
 
-            <button class="add-promo-btn" id="addPromoBtn">
+            <a href="{{ route('admin.promotions.create') }}" class="add-promo-btn">
                 <i class="fa-solid fa-plus"></i>
                 Add Promotion
-            </button>
+            </a>
 
         </div>
 
@@ -657,73 +740,100 @@
         <!-- PROMO LIST -->
         <section class="promo-list" id="promoList">
 
-            <!-- PROMO 1 -->
-            <article class="promo-item">
+            @forelse($promotions as $promotion)
 
-                <div class="promo-card">
-                    <img src="{{ asset('assets/images/summer.jpe') }}"
-                         alt="Summer Travel Sale">
+                <article class="promo-item {{ $promotion->is_active ? '' : 'inactive' }}">
 
-                    <div class="promo-info">
-                        <span class="discount-badge">30% OFF</span>
-                        <h3>Summer Travel Sale</h3>
-                        <p>Jun 1 - Jun 30, 2026</p>
+                    <div class="promo-card">
+
+                        @if($promotion->image)
+                            <img
+                                src="{{ str_starts_with($promotion->image, 'assets/')
+                                    ? asset($promotion->image)
+                                    : asset('storage/' . $promotion->image) }}"
+                                alt="{{ $promotion->title }}"
+                            >
+                        @endif
+
+                        <div class="promo-info">
+
+                            <span class="discount-badge">
+                                {{ $promotion->discount }}% OFF
+                            </span>
+
+                            <h3>{{ $promotion->title }}</h3>
+
+                            <p>
+                                {{ $promotion->start_date->format('d M Y') }}
+                                -
+                                {{ $promotion->end_date->format('d M Y') }}
+                            </p>
+
+                        </div>
                     </div>
+
+
+                    <!-- EDIT AND DELETE -->
+                    <div class="promo-actions">
+
+                        <a
+                            href="{{ route('admin.promotions.edit', $promotion->id) }}"
+                            class="edit-promo"
+                        >
+                            <i class="fa-solid fa-pen"></i> Edit
+                        </a>
+
+                        <form
+                            action="{{ route('admin.promotions.delete', $promotion->id) }}"
+                            method="POST"
+                            class="delete-promo-form"
+                        >
+                            @csrf
+                            @method('DELETE')
+
+                            <button type="submit" class="delete-promo">
+                                <i class="fa-solid fa-trash"></i> Delete
+                            </button>
+                        </form>
+
+                    </div>
+
+
+                    <!-- ACTIVE / INACTIVE -->
+                    <form
+                        action="{{ route('admin.promotions.toggle', $promotion->id) }}"
+                        method="POST"
+                    >
+                        @csrf
+                        @method('PATCH')
+
+                        <label class="promo-toggle">
+
+                            <span class="promo-status">
+                                {{ $promotion->is_active ? 'Active' : 'Inactive' }}
+                            </span>
+
+                            <input
+                                type="checkbox"
+                                {{ $promotion->is_active ? 'checked' : '' }}
+                                onchange="this.form.submit()"
+                                aria-label="Change promotion status"
+                            >
+
+                            <span class="toggle-slider"></span>
+
+                        </label>
+                    </form>
+
+                </article>
+
+            @empty
+
+                <div class="empty-message" style="display:block;">
+                    No promotions found. Please add a promotion.
                 </div>
 
-                <label class="promo-toggle">
-                    <span class="promo-status">Active</span>
-                    <input type="checkbox" checked>
-                    <span class="toggle-slider"></span>
-                </label>
-
-            </article>
-
-
-            <!-- PROMO 2 -->
-            <article class="promo-item">
-
-                <div class="promo-card">
-                    <img src="{{ asset('assets/images/holiday.jpe') }}"
-                         alt="Holiday Sale">
-
-                    <div class="promo-info">
-                        <span class="discount-badge">50% OFF</span>
-                        <h3>Holiday Sale</h3>
-                        <p>May 1 - May 30, 2026</p>
-                    </div>
-                </div>
-
-                <label class="promo-toggle">
-                    <span class="promo-status">Active</span>
-                    <input type="checkbox" checked>
-                    <span class="toggle-slider"></span>
-                </label>
-
-            </article>
-
-
-            <!-- PROMO 3 -->
-            <article class="promo-item">
-
-                <div class="promo-card">
-                    <img src="{{ asset('assets/images/new-year.jpe') }}"
-                         alt="New Year Travel Promo">
-
-                    <div class="promo-info">
-                        <span class="discount-badge">35% OFF</span>
-                        <h3>New Year Travel Promo</h3>
-                        <p>Dec 25 - Jan 10, 2027</p>
-                    </div>
-                </div>
-
-                <label class="promo-toggle">
-                    <span class="promo-status">Active</span>
-                    <input type="checkbox" checked>
-                    <span class="toggle-slider"></span>
-                </label>
-
-            </article>
+            @endforelse
 
             <div class="empty-message" id="emptyMessage">
                 No promotions found.
@@ -734,7 +844,7 @@
     </main>
 
 
-    <!-- BOTTOM NAVIGATION: 7 MENUS -->
+    <!-- BOTTOM NAVIGATION: 6 MENUS -->
     <nav class="bottom-nav">
 
         <a href="{{ route('admin.dashboard') }}" title="Dashboard">
@@ -749,12 +859,9 @@
             <i class="fa-solid fa-book-open"></i>
         </a>
 
-    <a
-        href="{{ route('admin.users') }}"
-        title="Users"
-    >
-        <i class="fa-solid fa-user-group"></i>
-    </a>
+        <a href="{{ route('admin.users') }}" title="Users">
+            <i class="fa-solid fa-user-group"></i>
+        </a>
 
         <a href="{{ route('admin.promotions') }}"
            class="active"
@@ -769,21 +876,63 @@
     </nav>
 
 
-    <!-- TOAST -->
-    <div class="toast" id="toast"></div>
+    <!-- SUCCESS TOAST -->
+    @if(session('success'))
+        <div class="toast show" id="toast">
+            {{ session('success') }}
+        </div>
+    @else
+        <div class="toast" id="toast"></div>
+    @endif
+
+
+    <!-- DELETE CONFIRMATION MODAL -->
+    <div class="confirm-overlay" id="deleteModal">
+
+        <div class="confirm-box">
+
+            <div class="confirm-icon">
+                <i class="fa-solid fa-trash"></i>
+            </div>
+
+            <h3>Delete Promotion?</h3>
+
+            <p>
+                Are you sure you want to delete this promotion?
+                This action cannot be undone.
+            </p>
+
+            <div class="confirm-actions">
+
+                <button type="button" id="cancelDelete">
+                    Cancel
+                </button>
+
+                <button type="button" id="confirmDelete">
+                    <i class="fa-solid fa-trash"></i> Delete
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
 
 
     <!-- JAVASCRIPT -->
     <script>
 
+        // =====================================
         // SEARCH PROMOTION
+        // =====================================
+
         const searchInput = document.getElementById('searchPromo');
         const promoItems = document.querySelectorAll('.promo-item');
         const emptyMessage = document.getElementById('emptyMessage');
 
         searchInput.addEventListener('input', function () {
 
-            const keyword = this.value.toLowerCase();
+            const keyword = this.value.toLowerCase().trim();
             let visibleCount = 0;
 
             promoItems.forEach(function (item) {
@@ -793,66 +942,95 @@
 
                 item.style.display = isVisible ? '' : 'none';
 
-                if (isVisible) visibleCount++;
+                if (isVisible) {
+                    visibleCount++;
+                }
 
             });
 
             emptyMessage.style.display =
-                visibleCount === 0 ? 'block' : 'none';
+                promoItems.length > 0 && visibleCount === 0
+                    ? 'block'
+                    : 'none';
 
         });
 
 
-        // PROMO ON/OFF
-        document.querySelectorAll('.promo-toggle input')
-            .forEach(function (toggle) {
+        // =====================================
+        // DELETE CONFIRMATION MODAL
+        // =====================================
 
-                toggle.addEventListener('change', function () {
+        let selectedDeleteForm = null;
 
-                    const promoItem = this.closest('.promo-item');
-                    const status = promoItem.querySelector('.promo-status');
+        const deleteModal = document.getElementById('deleteModal');
+        const cancelDelete = document.getElementById('cancelDelete');
+        const confirmDelete = document.getElementById('confirmDelete');
 
-                    if (this.checked) {
+        // Open modal when Delete is clicked
+        document.querySelectorAll('.delete-promo-form').forEach(function (form) {
 
-                        promoItem.classList.remove('inactive');
-                        status.textContent = 'Active';
+            form.addEventListener('submit', function (event) {
 
-                        showToast('Promotion activated!');
+                event.preventDefault();
 
-                    } else {
+                selectedDeleteForm = this;
 
-                        promoItem.classList.add('inactive');
-                        status.textContent = 'Inactive';
-
-                        showToast('Promotion deactivated!');
-
-                    }
-
-                });
+                deleteModal.classList.add('show');
 
             });
 
-
-        // ADD PROMOTION
-        document.getElementById('addPromoBtn')
-            .addEventListener('click', function () {
-
-                showToast('Add Promotion form will be connected here.');
-
-            });
+        });
 
 
-        // TOAST NOTIFICATION
-        function showToast(message) {
+        // Cancel deletion
+        cancelDelete.addEventListener('click', function () {
 
-            const toast = document.getElementById('toast');
+            deleteModal.classList.remove('show');
 
-            toast.textContent = message;
-            toast.classList.add('show');
+            selectedDeleteForm = null;
+
+        });
+
+
+        // Confirm deletion
+        confirmDelete.addEventListener('click', function () {
+
+            if (selectedDeleteForm) {
+
+                selectedDeleteForm.submit();
+
+            }
+
+        });
+
+
+        // Close modal when clicking outside the box
+        deleteModal.addEventListener('click', function (event) {
+
+            if (event.target === deleteModal) {
+
+                deleteModal.classList.remove('show');
+
+                selectedDeleteForm = null;
+
+            }
+
+        });
+
+
+        // =====================================
+        // SUCCESS TOAST
+        // =====================================
+
+        const toast = document.getElementById('toast');
+
+        if (toast && toast.classList.contains('show')) {
 
             setTimeout(function () {
+
                 toast.classList.remove('show');
-            }, 2500);
+
+            }, 3000);
 
         }
 
