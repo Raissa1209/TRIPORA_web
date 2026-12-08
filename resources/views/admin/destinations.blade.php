@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -247,7 +246,7 @@
         .destination-item {
             min-height: 175px;
             display: grid;
-            grid-template-columns: 280px minmax(0, 1fr) 110px;
+            grid-template-columns: 280px minmax(0, 1fr) 180px;
             align-items: center;
             gap: 30px;
             padding: 19px 0;
@@ -317,7 +316,7 @@
             font-weight: 700;
         }
 
-        /* DESTINATION ACTION BUTTONS */
+        /* ACTION BUTTONS */
 
         .destination-actions {
             display: flex;
@@ -327,6 +326,14 @@
         }
 
         .destination-actions form { margin: 0; }
+
+        .destination-side {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            justify-content: center;
+            gap: 4px;
+        }
 
         .btn-edit,
         .btn-delete {
@@ -365,7 +372,7 @@
             color: white;
         }
 
-        /* EMPTY SEARCH */
+        /* EMPTY RESULT */
 
         .empty-result {
             display: none;
@@ -409,7 +416,7 @@
             box-shadow: 0 7px 18px rgba(33,75,105,.2);
         }
 
-        /* DELETE CONFIRMATION MODAL */
+        /* DELETE MODAL */
 
         .confirm-overlay {
             display: none;
@@ -557,13 +564,18 @@
             .content { width: 93%; }
 
             .destination-item {
-                grid-template-columns: 230px minmax(0, 1fr) 100px;
+                grid-template-columns: 230px minmax(0, 1fr) 150px;
                 gap: 20px;
             }
 
             .destination-image {
                 width: 230px;
                 height: 135px;
+            }
+
+            .destination-actions {
+                flex-wrap: wrap;
+                justify-content: flex-end;
             }
 
             .bottom-nav { padding: 0 50px; }
@@ -603,6 +615,10 @@
             .destination-image {
                 width: 100%;
                 height: 210px;
+            }
+
+            .destination-side {
+                align-items: flex-start;
             }
 
             .status { width: fit-content; }
@@ -743,137 +759,41 @@
         </div>
 
 
-        <!-- DESTINATION LIST -->
+        <!-- DESTINATION LIST: DATA FROM DATABASE -->
 
         <div class="destination-list" id="destinationList">
 
-            <!-- MOUNT FUJI -->
+            @forelse($destinations as $destination)
 
-            <article class="destination-item"
-                data-name="mount fuji japan"
-                data-region="asia">
+                @php
+                    $country = strtolower($destination->country ?? '');
 
-                <div class="destination-image">
-                    <img
-                        src="{{ asset('assets/images/home/kyoto.jpe') }}"
-                        alt="Mount Fuji"
-                    >
-                </div>
+                    $region = match (true) {
+                        in_array($country, ['japan', 'indonesia', 'thailand', 'singapore', 'malaysia', 'south korea', 'china', 'india', 'vietnam', 'philippines']) => 'asia',
 
-                <div class="destination-info">
-                    <h3>Mount Fuji</h3>
-                    <div class="country">Japan</div>
-                    <div class="views">24.5k views</div>
-                </div>
+                        in_array($country, ['france', 'greece', 'italy', 'spain', 'united kingdom', 'uk', 'germany', 'switzerland', 'netherlands']) => 'europe',
 
-                <div class="status">Active</div>
-            </article>
+                        in_array($country, ['brazil', 'united states', 'usa', 'canada', 'mexico', 'argentina']) => 'america',
 
+                        in_array($country, ['egypt', 'south africa', 'morocco', 'kenya', 'tanzania']) => 'africa',
 
-            <!-- PARIS -->
+                        in_array($country, ['australia', 'new zealand', 'fiji']) => 'oceania',
 
-            <article class="destination-item"
-                data-name="paris france"
-                data-region="europe">
-
-                <div class="destination-image">
-                    <img
-                        src="{{ asset('assets/images/home/paris.jpg') }}"
-                        alt="Paris"
-                    >
-                </div>
-
-                <div class="destination-info">
-                    <h3>Paris</h3>
-                    <div class="country">France</div>
-                    <div class="views">18.7k views</div>
-                </div>
-
-                <div class="status">Active</div>
-            </article>
-
-
-            <!-- BALI -->
-
-            <article class="destination-item"
-                data-name="bali indonesia"
-                data-region="asia">
-
-                <div class="destination-image">
-                    <img
-                        src="{{ asset('assets/images/home/bali.jpg') }}"
-                        alt="Bali"
-                    >
-                </div>
-
-                <div class="destination-info">
-                    <h3>Bali</h3>
-                    <div class="country">Indonesia</div>
-                    <div class="views">16.3k views</div>
-                </div>
-
-                <div class="status">Active</div>
-            </article>
-
-
-            <!-- SANTORINI -->
-
-            <article class="destination-item"
-                data-name="santorini greece"
-                data-region="europe">
-
-                <div class="destination-image">
-                    <img
-                        src="{{ asset('assets/images/home/santorini-land.jpe') }}"
-                        alt="Santorini"
-                    >
-                </div>
-
-                <div class="destination-info">
-                    <h3>Santorini</h3>
-                    <div class="country">Greece</div>
-                    <div class="views">14.2k views</div>
-                </div>
-
-                <div class="status">Active</div>
-            </article>
-
-
-            <!-- RIO DE JANEIRO -->
-
-            <article class="destination-item"
-                data-name="rio de janeiro brazil"
-                data-region="america">
-
-                <div class="destination-image">
-                    <img
-                        src="{{ asset('assets/images/home/rio.jpg') }}"
-                        alt="Rio de Janeiro"
-                    >
-                </div>
-
-                <div class="destination-info">
-                    <h3>Rio de Janeiro</h3>
-                    <div class="country">Brazil</div>
-                    <div class="views">12.6k views</div>
-                </div>
-
-                <div class="status">Active</div>
-            </article>
-
-
-            <!-- DESTINATIONS FROM DATABASE -->
-
-            @foreach($destinations as $destination)
+                        default => 'other',
+                    };
+                @endphp
 
                 <article class="destination-item"
                     data-name="{{ strtolower($destination->destination_name . ' ' . $destination->country) }}"
-                    data-region="">
+                    data-region="{{ $region }}">
 
                     <div class="destination-image">
                         <img
-                            src="{{ asset('storage/' . $destination->cover_image) }}"
+                            src="{{ str_starts_with($destination->cover_image ?? '', 'assets/')
+                                ? asset($destination->cover_image)
+                                : asset('storage/' . $destination->cover_image) }}"
                             alt="{{ $destination->destination_name }}"
+                            onerror="this.src='{{ asset('assets/images/logo-tripora.png') }}'"
                         >
                     </div>
 
@@ -883,41 +803,52 @@
                         <div class="views">0 views</div>
                     </div>
 
-                    <div class="status">
-                        {{ ucfirst($destination->status) }}
-                    </div>
+                    <div class="destination-side">
 
-                    <div class="destination-actions">
+                        <div class="status">
+                            {{ ucfirst($destination->status) }}
+                        </div>
 
-                        <a href="{{ route('admin.destinations.edit', $destination->id) }}"
-                           class="btn-edit">
-                            <i class="fa-solid fa-pen"></i>
-                            Edit
-                        </a>
+                        <div class="destination-actions">
 
-                        <form
-                            action="{{ route('admin.destinations.delete', $destination->id) }}"
-                            method="POST"
-                            class="delete-form"
-                            data-name="{{ $destination->destination_name }}"
-                        >
-                            @csrf
-                            @method('DELETE')
+                            <a href="{{ route('admin.destinations.edit', $destination->id) }}"
+                               class="btn-edit">
+                                <i class="fa-solid fa-pen"></i>
+                                Edit
+                            </a>
 
-                            <button type="submit" class="btn-delete">
-                                <i class="fa-solid fa-trash"></i>
-                                Delete
-                            </button>
-                        </form>
+                            <form
+                                action="{{ route('admin.destinations.delete', $destination->id) }}"
+                                method="POST"
+                                class="delete-form"
+                                data-name="{{ $destination->destination_name }}"
+                            >
+                                @csrf
+                                @method('DELETE')
+
+                                <button type="submit" class="btn-delete">
+                                    <i class="fa-solid fa-trash"></i>
+                                    Delete
+                                </button>
+                            </form>
+
+                        </div>
 
                     </div>
 
                 </article>
 
-            @endforeach
+            @empty
+
+                <div class="empty-result" style="display:block;">
+                    <i class="fa-solid fa-map-location-dot"></i>
+                    <p>Belum ada destinasi di database. Klik Add Destination untuk menambahkan.</p>
+                </div>
+
+            @endforelse
 
 
-            <!-- EMPTY RESULT -->
+            <!-- EMPTY SEARCH -->
 
             <div class="empty-result" id="emptyResult">
                 <i class="fa-solid fa-map-location-dot"></i>
@@ -1092,7 +1023,6 @@
     const cancelDelete = document.getElementById("cancelDelete");
     const confirmDelete = document.getElementById("confirmDelete");
 
-    // Ketika tombol Delete diklik
     document.querySelectorAll(".delete-form").forEach(function(form) {
 
         form.addEventListener("submit", function(event) {
@@ -1115,7 +1045,8 @@
     });
 
 
-    // Tombol Cancel
+    // CANCEL DELETE
+
     cancelDelete.addEventListener("click", function() {
 
         deleteModal.classList.remove("show");
@@ -1125,19 +1056,19 @@
     });
 
 
-    // Tombol Delete pada modal
+    // CONFIRM DELETE
+
     confirmDelete.addEventListener("click", function() {
 
         if (selectedDeleteForm) {
-
             selectedDeleteForm.submit();
-
         }
 
     });
 
 
-    // Klik bagian luar modal untuk menutup
+    // CLICK OUTSIDE MODAL
+
     deleteModal.addEventListener("click", function(event) {
 
         if (event.target === deleteModal) {
